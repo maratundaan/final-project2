@@ -1486,3 +1486,34 @@ function seededRandom(seedStr) {
     });
 // Idugang ang layer control sa mapa
 L.control.layers({}, allLayers).addTo(map);
+
+
+
+
+
+// 🌤️ WEATHER API SETUP
+const API_KEY = "IBUTANG-IMONG-API-KEY-DINHI"; // ← ilisi sa imong tinuod nga key
+
+// Function para makuha ang weather data
+async function getWeather(lat, lon) {
+  try {
+    const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${API_KEY}`;
+    const response = await fetch(url);
+    const data = await response.json();
+    
+    const temp = Math.round(data.main.temp);
+    const desc = data.weather[0].description;
+    const humidity = data.main.humidity;
+    
+    return `🌡️ Temp: ${temp}°C\n☁️ Weather: ${desc}\n💧 Humidity: ${humidity}%`;
+  } catch (error) {
+    return "⚠️ Weather data dili makuha";
+  }
+}
+
+// Pananglitan: Ipakita ang weather sa Kitanglad coordinates
+// Kung naa kay markers sa imong mapa, pwede nimo kini i-attach sa popup
+async function addWeatherToMarker(marker, lat, lon) {
+  const weatherInfo = await getWeather(lat, lon);
+  marker.bindPopup(weatherInfo);
+}
