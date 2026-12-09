@@ -30,3 +30,8 @@ body > header.bg-white {
 #mapSection {
   background: linear-gradient(145deg, #ffffff 0%, #edf6ff 60%, #edf7ef 100%);
 }
+
+
+h1 {
+  color: #2c5f2d;
+}
