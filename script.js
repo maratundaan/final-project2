@@ -1484,3 +1484,5 @@ function seededRandom(seedStr) {
       renderGallery();
       resizeMapCanvas();
     });
+// Idugang ang layer control sa mapa
+L.control.layers({}, allLayers).addTo(map);
